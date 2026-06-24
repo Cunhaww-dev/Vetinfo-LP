@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   VETINFO DESIGN SYSTEM, Tokens (Tailwind v4 @theme)
+   Fonte da verdade: design system Vetinfo (claude_design).
+   ============================================================ */
+@theme {
+  /* ── Verde veterinário (primária) ── */
+  --color-primary-50: #c8fad6;
+  --color-primary-100: #d8fbde;
+  --color-primary-200: #b0f2c2;
+  --color-primary-300: #77ed8b;
+  --color-primary-400: #38d961;
+  --color-primary-500: #00a76f;
+  --color-primary-600: #007867;
+  --color-primary-700: #004b50;
+  --color-primary-800: #003533;
+  --color-primary-900: #002020;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* ── Neutros ── */
+  --color-grey-100: #f9fafb;
+  --color-grey-200: #f4f6f8;
+  --color-grey-300: #dfe3e8;
+  --color-grey-400: #c4cdd5;
+  --color-grey-500: #919eab;
+  --color-grey-600: #637381;
+  --color-grey-700: #454f5b;
+  --color-grey-800: #1c252e;
+  --color-grey-900: #141a21;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* ── Semânticas ── */
+  --color-info: #1565c0;
+  --color-info-light: #d1e9fc;
+  --color-success: #22c55e;
+  --color-success-light: #dcfce7;
+  --color-warning: #ffab00;
+  --color-warning-light: #fff5cc;
+  --color-error: #ff5630;
+  --color-error-light: #ffe9d5;
+  --color-purple: #7635dc;
+  --color-purple-light: #efd6ff;
+
+  /* ── Destaque (laranja da logo Vetinfo) ── */
+  --color-accent-100: #fcebd8;
+  --color-accent-300: #f6c089;
+  --color-accent-400: #f2a65a;
+  --color-accent-500: #e98a34;
+  --color-accent-600: #cf741f;
+  --color-accent-700: #a85a12;
+
+  /* ── Superfícies / texto ── */
+  --color-background: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #f0f2f4;
+  --color-border-medium: #dfe3e8;
+  --color-text-primary: #1c252e;
+  --color-text-secondary: #637381;
+  --color-text-disabled: #919eab;
+
+  /* ── Tipografia ── */
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Border radius ── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+
+  /* ── Sombras ── */
+  --shadow-sm: 0 1px 2px rgba(145, 158, 171, 0.16);
+  --shadow-card: 0 0 2px rgba(145, 158, 171, 0.08),
+    0 12px 24px -4px rgba(145, 158, 171, 0.12);
+  --shadow-md: 0 4px 8px rgba(145, 158, 171, 0.16);
+  --shadow-lg: 0 8px 32px rgba(0, 167, 111, 0.44);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cursor pointer como padrão em elementos clicáveis (o Tailwind v4 deixa
+   button com cursor:default). `:not(:disabled)` preserva o cursor de botões
+   desabilitados (ex.: disabled:cursor-not-allowed do Button). */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+label[for],
+summary {
+  cursor: pointer;
 }
