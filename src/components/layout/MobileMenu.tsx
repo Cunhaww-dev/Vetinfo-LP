@@ -1,5 +1,6 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 interface NavLink {
@@ -18,6 +19,20 @@ interface MobileMenuProps {
 // mesma "matéria" que desce abaixo da barra) e some ao fechar, deixando só a pill.
 export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) => {
   const reduce = useReducedMotion();
+
+  // Trata o toque explicitamente: fecha o menu e faz o scroll manual até a
+  // seção. Evita a corrida entre fechar o menu animado e o salto padrão da
+  // âncora, que falha em mobile (iOS Safari) com header fixo + smooth scroll.
+  const handleNavigate =
+    (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+      const target = document.querySelector(href);
+      onClose();
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        window.history.replaceState(null, '', href);
+      }
+    };
 
   return (
     <AnimatePresence initial={false}>
@@ -38,7 +53,7 @@ export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) 
               <a
                 key={link.href}
                 href={link.href}
-                onClick={onClose}
+                onClick={handleNavigate(link.href)}
                 className="rounded-2xl px-4 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-grey-200 hover:text-text-primary"
               >
                 {link.label}
@@ -46,7 +61,7 @@ export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) 
             ))}
             <a
               href="#lead-form"
-              onClick={onClose}
+              onClick={handleNavigate('#lead-form')}
               className={`mt-1 flex w-full ${ctaClass}`}
             >
               Entrar na lista
