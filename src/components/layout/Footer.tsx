@@ -14,7 +14,7 @@ const links: FooterLink[] = [
 ];
 
 export const Footer = () => (
-  <footer className="border-t border-border bg-surface">
+  <footer className="bg-surface">
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
       <div className="max-w-sm">
         <div className="flex items-center gap-2.5">
