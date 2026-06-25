@@ -50,7 +50,7 @@ export const Faq = () => (
       </div>
     </div>
 
-    <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden w-44 select-none lg:block xl:w-56">
+    <div className="pointer-events-none absolute -right-3 bottom-0 z-0 w-28 select-none opacity-80 sm:w-32 lg:right-0 lg:w-44 lg:opacity-100 xl:w-56">
       <Image
         src="/dog.png"
         alt=""

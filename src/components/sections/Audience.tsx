@@ -113,7 +113,7 @@ export const Audience = () => (
         })}
       </div>
     </div>
-    <div className="pointer-events-none absolute bottom-0 left-0 z-0 hidden w-36 select-none lg:block xl:w-60">
+    <div className="pointer-events-none absolute -left-3 bottom-0 z-0 w-24 select-none opacity-80 sm:w-28 lg:left-0 lg:w-36 lg:opacity-100 xl:w-60">
       <Image
         src="/cat.png"
         alt=""

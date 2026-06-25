@@ -41,7 +41,8 @@ export const Hero = () => (
           <Reveal delay={0.08}>
             <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
               O prontuário digital{' '}
-              <span className="text-accent-400">feito para o veterinário</span>,
+              <span className="text-accent-400">feito para o veterinário</span>{' '}
+              <br />
               não para a clínica.
             </h1>
           </Reveal>
@@ -59,11 +60,6 @@ export const Hero = () => (
             <a href="#lead-form">
               <Button variant="accent" size="lg" className="w-full sm:w-auto">
                 Quero acesso antecipado
-                <ArrowRight
-                  className="h-4 w-4"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
               </Button>
             </a>
             <a href="#como-funciona">
@@ -77,7 +73,11 @@ export const Hero = () => (
             </a>
           </Reveal>
 
-          <Reveal as="ul" delay={0.32} className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+          <Reveal
+            as="ul"
+            delay={0.32}
+            className="mt-10 flex flex-wrap gap-x-6 gap-y-2"
+          >
             {highlights.map((item) => (
               <li
                 key={item}
@@ -95,11 +95,11 @@ export const Hero = () => (
 
         <Reveal
           delay={0.2}
-          className="relative hidden justify-center lg:flex lg:w-full lg:max-w-none"
+          className="relative mt-4 flex justify-center sm:mt-6 lg:mt-0 lg:w-full lg:max-w-none"
         >
           <div
             aria-hidden="true"
-            className="absolute h-128 w-lg rounded-full bg-accent-500/25 blur-3xl"
+            className="absolute h-64 w-64 rounded-full bg-accent-500/25 blur-3xl lg:h-128 lg:w-lg"
           />
           <Image
             src="/heroimage.png"
@@ -107,7 +107,7 @@ export const Hero = () => (
             width={1024}
             height={1024}
             priority
-            className="relative w-full max-w-lg xl:max-w-xl drop-shadow-2xl object-contain"
+            className="relative w-full max-w-[230px] sm:max-w-xs lg:max-w-lg xl:max-w-xl drop-shadow-2xl object-contain"
           />
         </Reveal>
       </div>
