@@ -21,17 +21,31 @@ export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) 
   const reduce = useReducedMotion();
 
   // Trata o toque explicitamente: fecha o menu e faz o scroll manual até a
-  // seção. Evita a corrida entre fechar o menu animado e o salto padrão da
-  // âncora, que falha em mobile (iOS Safari) com header fixo + smooth scroll.
+  // seção. Se o alvo não existir, deixa a âncora nativa agir.
   const handleNavigate =
     (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-      const target = document.querySelector(href);
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+
+      event.preventDefault();
+      window.history.replaceState(null, '', href);
       onClose();
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-        window.history.replaceState(null, '', href);
-      }
+
+      // Fechar o menu dispara a animação de colapso do framer-motion, que
+      // cancela qualquer scroll suave concorrente (confirmado no Chromium e no
+      // iOS Safari). Por isso esperamos a animação terminar antes de rolar.
+      // A duração casa com a do MobileMenu (0.26s) + folga. Usa o offset da
+      // altura real do header fixo para não esconder a seção atrás da pill.
+      const scrollToTarget = () => {
+        const header = document.querySelector('header');
+        const offset = header ? header.getBoundingClientRect().height : 0;
+        const top =
+          target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+      };
+
+      if (reduce) scrollToTarget();
+      else window.setTimeout(scrollToTarget, 300);
     };
 
   return (
