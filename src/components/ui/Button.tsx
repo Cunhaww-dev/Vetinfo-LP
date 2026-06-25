@@ -16,7 +16,7 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     'bg-primary-600 text-white shadow-[0_8px_16px_rgba(0,75,80,0.28)] hover:bg-primary-700',
   accent:
-    'bg-accent-500 text-grey-900 shadow-[0_8px_16px_rgba(207,116,31,0.100)] hover:bg-accent-400',
+    'bg-accent-500 text-grey-900 shadow-[0_8px_16px_rgba(207,116,31,0.50)] hover:bg-accent-600',
   secondary:
     'border-2 border-primary-600 bg-transparent text-primary-700 hover:bg-primary-100',
   ghost:
