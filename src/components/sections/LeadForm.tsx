@@ -2,7 +2,8 @@
 
 import { useActionState, useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
-import { initialLeadState, submitLead } from '@/app/actions';
+import { submitLead } from '@/app/actions';
+import { initialLeadState } from '@/lib/lead';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';

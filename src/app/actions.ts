@@ -1,30 +1,12 @@
 "use server";
 
 import { escapeHtml, sendEmail } from "@/lib/email";
-
-export type UserKind = "profissional" | "estudante" | "tutor";
-
-const KIND_LABEL: Record<UserKind, string> = {
-  profissional: "Médico veterinário",
-  estudante: "Estudante de veterinária",
-  tutor: "Tutor de pet",
-};
-
-export type LeadFieldName =
-  | "nome"
-  | "email"
-  | "tipo"
-  | "crmv"
-  | "whatsapp"
-  | "mensagem";
-
-export interface LeadState {
-  status: "idle" | "success" | "error";
-  message?: string;
-  errors?: Partial<Record<LeadFieldName, string>>;
-}
-
-export const initialLeadState: LeadState = { status: "idle" };
+import {
+  KIND_LABEL,
+  type LeadFieldName,
+  type LeadState,
+  type UserKind,
+} from "@/lib/lead";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // CRMV: 2 letras de UF + número (ex.: SP 45231). Só validação de formato,
