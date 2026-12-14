@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Public_Sans } from "next/font/google";
 import "./globals.css";
+import { StructuredData } from "@/components/layout/StructuredData";
+import { SITE_URL } from "@/lib/site";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
@@ -9,18 +11,34 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
+const title = "VetInfo, prontuário digital veterinário individual";
+const description =
+  "Prontuário veterinário online para o veterinário e o estudante: atendimentos em SOAP, vacinas, medicações e o histórico de cada paciente. Área grátis para o tutor do pet.";
+
 export const metadata: Metadata = {
-  title: "Vetinfo, prontuário digital veterinário individual",
-  description:
-    "O prontuário digital pensado para o veterinário e o estudante: registre atendimentos com SOAP, acompanhe o histórico clínico de cada paciente e compartilhe com segurança. Entre na lista de espera.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  applicationName: "VetInfo",
+  keywords: [
+    "VetInfo",
+    "prontuário veterinário",
+    "prontuário digital veterinário",
+    "software veterinário",
+    "SOAP veterinário",
+    "carteira de vacinas pet",
+    "histórico do pet",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Vetinfo, prontuário digital veterinário individual",
-    description:
-      "Registre atendimentos com rapidez, mantenha o histórico completo de cada paciente e compartilhe de forma controlada e consentida.",
+    title,
+    description,
+    url: "/",
     type: "website",
     locale: "pt_BR",
-    siteName: "Vetinfo",
+    siteName: "VetInfo",
   },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
@@ -34,6 +52,7 @@ export default function RootLayout({
       className={`${publicSans.variable} h-full scroll-smooth scroll-pt-24`}
     >
       <body className="min-h-full bg-background font-sans text-text-primary antialiased">
+        <StructuredData />
         {children}
       </body>
     </html>
