@@ -6,9 +6,10 @@ interface FooterLink {
 }
 
 const links: FooterLink[] = [
+  { href: '#tour', label: 'O sistema' },
   { href: '#como-funciona', label: 'Como funciona' },
-  { href: '#recursos', label: 'Recursos' },
-  { href: '#para-quem-e', label: 'Para quem é' },
+  { href: '#para-o-tutor', label: 'Para o tutor' },
+  { href: '#planos', label: 'Planos' },
   { href: '#faq', label: 'Dúvidas' },
   { href: '#lead-form', label: 'Entrar na lista' },
 ];

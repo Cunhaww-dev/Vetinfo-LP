@@ -29,6 +29,21 @@ const items: QA[] = [
     answer:
       'Sempre em modo somente leitura, com código único, expiração e limite de acessos. Com o tutor, o acesso é direto ao próprio animal; para estudo com terceiros, é necessário o consentimento explícito do tutor.',
   },
+  {
+    question: 'O tutor paga alguma coisa?',
+    answer:
+      'Não. A conta de tutor é grátis, sempre. O tutor acompanha o pet, dá acesso ao veterinário com um QR code e tira o acesso quando quiser.',
+  },
+  {
+    question: 'Quanto custa para o veterinário?',
+    answer:
+      'Dá para começar grátis, com até 2 tutores e 2 pacientes por tutor. O plano Pro libera tudo sem limite e custa R$ 19,99 por mês. Quem entra na lista de espera ganha um preço menor no lançamento.',
+  },
+  {
+    question: 'Quando o VetInfo abre?',
+    answer:
+      'O sistema está em testes finais. Quem entra na lista de espera recebe o convite primeiro, por e-mail.',
+  },
 ];
 
 export const Faq = () => (

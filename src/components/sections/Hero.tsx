@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { PawPattern } from '@/components/ui/PawPattern';
 import { Reveal } from '@/components/ui/Reveal';
@@ -8,7 +7,7 @@ import { WaveDivider } from '@/components/ui/WaveDivider';
 const highlights: string[] = [
   'Atendimentos com SOAP',
   'Histórico por paciente',
-  'Preenchimento rápido',
+  'Grátis para o tutor',
 ];
 
 export const Hero = () => (
@@ -50,8 +49,8 @@ export const Hero = () => (
           <Reveal delay={0.16}>
             <p className="mt-6 text-lg leading-relaxed text-white/90">
               Registre atendimentos com rapidez, acompanhe a vida clínica de
-              cada paciente e compartilhe com tutores e estudantes de forma
-              controlada. Simples, individual e organizado, sem o peso de um
+              cada paciente e deixe o tutor levar o histórico do pet para onde
+              ele for. Simples, individual e organizado, sem o peso de um
               sistema de gestão.
             </p>
           </Reveal>
@@ -62,13 +61,13 @@ export const Hero = () => (
                 Quero acesso antecipado
               </Button>
             </a>
-            <a href="#como-funciona">
+            <a href="#tour">
               <Button
                 variant="ghost"
                 size="lg"
                 className="w-full border-2 border-white/70 text-white hover:bg-white/15 sm:w-auto"
               >
-                Ver como funciona
+                Ver o sistema por dentro
               </Button>
             </a>
           </Reveal>

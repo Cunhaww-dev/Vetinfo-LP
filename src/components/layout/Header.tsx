@@ -11,9 +11,10 @@ interface NavLink {
 }
 
 const links: NavLink[] = [
-  { href: '#como-funciona', label: 'Como funciona' },
-  { href: '#recursos', label: 'Recursos' },
+  { href: '#tour', label: 'O sistema' },
+  { href: '#para-o-tutor', label: 'Para o tutor' },
   { href: '#para-quem-e', label: 'Para quem é' },
+  { href: '#planos', label: 'Planos' },
   { href: '#faq', label: 'Dúvidas' },
 ];
 
