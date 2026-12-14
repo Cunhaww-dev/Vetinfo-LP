@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { initialLeadState, submitLead } from '@/app/actions';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -30,8 +30,9 @@ export const LeadForm = () => {
           Garanta seu acesso antecipado
         </h2>
         <p className="mt-4 text-base leading-relaxed text-text-secondary">
-          Deixe seus dados e avisaremos assim que o Vetinfo abrir. Sem spam,
-          apenas o convite quando estiver pronto.
+          Deixe seus dados e avisaremos assim que o VetInfo abrir. Sem spam,
+          apenas o convite quando estiver pronto. Veterinários da lista ganham
+          preço de lançamento no plano Pro.
         </p>
       </Reveal>
 
@@ -113,6 +114,7 @@ export const LeadForm = () => {
                 <option value="">Selecione</option>
                 <option value="profissional">Médico veterinário</option>
                 <option value="estudante">Estudante de veterinária</option>
+                <option value="tutor">Tutor de pet</option>
               </Select>
             </Field>
 
@@ -124,7 +126,9 @@ export const LeadForm = () => {
               hint={
                 tipo === 'profissional'
                   ? 'Ex.: SP 45231'
-                  : 'Opcional para estudantes'
+                  : tipo === 'tutor'
+                    ? 'Tutor não precisa de CRMV'
+                    : 'Opcional para estudantes'
               }
             >
               <Input
@@ -147,6 +151,12 @@ export const LeadForm = () => {
                   placeholder="Ex.: Atendo pequenos animais e quero organizar o histórico dos meus pacientes."
                 />
               </Field>
+            </div>
+
+            {/* Honeypot: escondido de pessoas, robôs preenchem */}
+            <div aria-hidden="true" className="hidden">
+              <label htmlFor="empresa">Empresa</label>
+              <input id="empresa" name="empresa" tabIndex={-1} autoComplete="off" />
             </div>
 
             {state.status === 'error' && state.message && (
