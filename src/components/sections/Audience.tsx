@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { Check, Stethoscope, GraduationCap, LucideIcon } from 'lucide-react';
+import { Check, GraduationCap, HeartHandshake, Stethoscope } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
@@ -8,7 +9,7 @@ interface Profile {
   icon: LucideIcon;
   blob: string;
   badge: string;
-  badgeTone: 'primary' | 'info';
+  badgeTone: 'primary' | 'info' | 'purple';
   title: string;
   description: string;
   points: string[];
@@ -43,6 +44,20 @@ const profiles: Profile[] = [
       'Mesma conta evolui para profissional, sem recomeçar',
     ],
   },
+  {
+    icon: HeartHandshake,
+    blob: 'bg-purple-light text-purple',
+    badge: 'Grátis',
+    badgeTone: 'purple',
+    title: 'Tutor do pet',
+    description:
+      'Quem cuida do animal acompanha a saúde dele e escolhe quais veterinários podem ver o histórico.',
+    points: [
+      'Vê atendimentos, remédios e vacinas do pet',
+      'Dá acesso ao veterinário com um QR code',
+      'Tira o acesso quando quiser',
+    ],
+  },
 ];
 
 export const Audience = () => (
@@ -51,15 +66,15 @@ export const Audience = () => (
       <Reveal className="max-w-2xl">
         <Eyebrow>Para quem é</Eyebrow>
         <h2 className="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
-          Dois perfis, praticamente o mesmo fluxo
+          Um histórico, três pessoas cuidando
         </h2>
         <p className="mt-4 text-base leading-relaxed text-text-secondary">
-          A diferença está só no cadastro e na identificação visual, as
-          ferramentas são as mesmas para quem já atua e para quem ainda estuda.
+          O veterinário e o estudante registram os atendimentos. O tutor
+          acompanha o pet e decide quem pode ver o histórico.
         </p>
       </Reveal>
 
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
+      <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {profiles.map((p, i) => {
           const Icon = p.icon;
 
