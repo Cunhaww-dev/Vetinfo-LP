@@ -37,7 +37,7 @@ const items: QA[] = [
   {
     question: 'Quanto custa para o veterinário?',
     answer:
-      'Dá para começar grátis, com até 2 tutores e 2 pacientes por tutor. O plano Pro libera tudo sem limite e custa R$ 19,99 por mês. Quem entra na lista de espera ganha um preço menor no lançamento.',
+      'Dá para começar grátis, com até 2 tutores e 2 pacientes por tutor. O plano Pro libera tudo sem limite e custa R$ 19,99 por mês.',
   },
   {
     question: 'Quando o VetInfo abre?',

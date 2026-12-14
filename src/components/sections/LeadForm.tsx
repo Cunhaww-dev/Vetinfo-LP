@@ -32,8 +32,7 @@ export const LeadForm = () => {
         </h2>
         <p className="mt-4 text-base leading-relaxed text-text-secondary">
           Deixe seus dados e avisaremos assim que o VetInfo abrir. Sem spam,
-          apenas o convite quando estiver pronto. Veterinários da lista ganham
-          preço de lançamento no plano Pro.
+          apenas o convite quando estiver pronto.
         </p>
       </Reveal>
 

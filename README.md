@@ -55,7 +55,7 @@ Nunca coloque a `RESEND_API_KEY` no repositório nem em `.dev.vars` sem necessid
 
 ## Preços
 
-Ficam em `src/lib/pricing.ts`. Com `LAUNCH_PRICE = null`, a seção de planos mostra só o preço cheio e a promessa de desconto. Quando o preço de lançamento for decidido, é só trocar o valor: o preço cheio aparece riscado.
+Ficam em `src/lib/pricing.ts`. O plano Pro custa R$ 19,99 por mês, sem desconto de lançamento (decisão de 14/12/2026).
 
 ## SEO
 

@@ -3,7 +3,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import {
   FREE_LIMITS,
-  LAUNCH_PRICE,
   PRO_PRICE,
   formatBRL,
 } from '@/lib/pricing';
@@ -12,7 +11,6 @@ interface Plan {
   name: string;
   audience: string;
   price: string;
-  oldPrice?: string;
   period?: string;
   note: string;
   features: string[];
@@ -48,12 +46,9 @@ const plans: Plan[] = [
   {
     name: 'Pro',
     audience: 'Para o dia a dia do veterinário',
-    price: formatBRL(LAUNCH_PRICE ?? PRO_PRICE),
-    oldPrice: LAUNCH_PRICE ? formatBRL(PRO_PRICE) : undefined,
+    price: formatBRL(PRO_PRICE),
     period: '/mês',
-    note: LAUNCH_PRICE
-      ? 'Preço de lançamento para quem entrar na lista de espera.'
-      : 'Quem entrar na lista de espera ganha um preço menor no lançamento.',
+    note: 'Tudo do VetInfo, sem limite.',
     features: [
       'Tutores e pacientes sem limite',
       'Atendimentos sem limite',
@@ -93,7 +88,7 @@ export const Pricing = () => (
             <h3 className="text-xl font-bold">{plan.name}</h3>
             {plan.highlight && (
               <span className="rounded-full bg-accent-400 px-3 py-1 text-xs font-bold text-grey-900">
-                Lançamento
+                Mais completo
               </span>
             )}
           </div>
@@ -104,9 +99,6 @@ export const Pricing = () => (
           </p>
 
           <p className="mt-6 flex items-baseline gap-2">
-            {plan.oldPrice && (
-              <s className="text-base text-white/60">{plan.oldPrice}</s>
-            )}
             <span className="text-4xl font-extrabold tracking-tight">
               {plan.price}
             </span>
