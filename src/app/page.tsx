@@ -7,6 +7,9 @@ import { Audience } from "@/components/sections/Audience";
 import { Faq } from "@/components/sections/Faq";
 import { LeadForm } from "@/components/sections/LeadForm";
 import { Vision } from "@/components/sections/Vision";
+import { Tour } from "@/components/sections/Tour";
+import { ForGuardians } from "@/components/sections/ForGuardians";
+import { Pricing } from "@/components/sections/Pricing";
 
 export default function Home() {
   return (
@@ -14,9 +17,12 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Tour />
         <HowItWorks />
         <Features />
+        <ForGuardians />
         <Audience />
+        <Pricing />
         <Faq />
         <LeadForm />
         <Vision />
