@@ -38,6 +38,15 @@ export const Footer = () => (
           Prontuário digital veterinário individual, com registro rápido de
           atendimentos e histórico clínico organizado por paciente.
         </p>
+        <p className="mt-3 text-sm text-ink-soft">
+          Fale com a gente:{' '}
+          <a
+            href="mailto:contato@vetinfo.com.br"
+            className="inline-flex min-h-11 items-center font-semibold text-primary-700 underline decoration-primary-500/40 underline-offset-4 transition-colors hover:text-primary-600 hover:decoration-primary-600"
+          >
+            contato@vetinfo.com.br
+          </a>
+        </p>
       </div>
 
       <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6">
