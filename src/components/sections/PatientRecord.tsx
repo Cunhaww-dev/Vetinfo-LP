@@ -1,4 +1,4 @@
-import { PawPrint } from 'lucide-react';
+import Image from 'next/image'
 
 // A ficha de um paciente de exemplo, montada em HTML (não é imagem). É o
 // destaque da página: mostra o que o VetInfo guarda, com o vocabulário da
@@ -18,9 +18,13 @@ export const PatientRecord = () => (
   <figure className="w-full">
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_60px_-30px_rgba(15,46,43,0.35)]">
       <div className="flex items-center gap-3 border-b border-line bg-mint px-5 py-4">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600 text-white">
-          <PawPrint className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-        </span>
+        <Image
+          src="/pets/thor.webp"
+          alt="Foto do Thor, um Labrador chocolate"
+          width={176}
+          height={176}
+          className="h-14 w-14 rounded-xl object-cover"
+        />
         <div className="min-w-0">
           <p className="text-lg font-extrabold leading-tight text-ink">Thor</p>
           <p className="tabular text-sm text-ink-soft">
@@ -125,7 +129,7 @@ export const PatientRecord = () => (
         Registrado por Dra. Ana Souza, CRMV-SP 12345
       </div>
     </div>
-    <figcaption className="mt-3 text-center text-xs text-ink-soft">
+    <figcaption className="mt-3 text-center text-xs text-white/75">
       Exemplo de ficha, com dados fictícios
     </figcaption>
   </figure>
