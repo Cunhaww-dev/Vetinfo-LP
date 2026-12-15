@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal';
 import { Check } from 'lucide-react';
 import {
   FREE_LIMITS,
@@ -57,7 +58,7 @@ const plans: Plan[] = [
 export const Pricing = () => (
   <section id="planos" className="bg-surface">
     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
           Comece grátis e assine quando precisar
         </h2>
@@ -65,12 +66,14 @@ export const Pricing = () => (
           O tutor não paga nada. O veterinário testa com casos reais e assina o
           Pro quando a rotina pedir mais.
         </p>
-      </div>
+      </Reveal>
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
-        {plans.map((plan) => (
-          <article
+        {plans.map((plan, i) => (
+          <Reveal
+            as="article"
             key={plan.name}
+            delay={i * 0.1}
             className={`flex flex-col rounded-2xl p-7 ${
               plan.highlight
                 ? 'border-2 border-primary-600 bg-surface shadow-[0_30px_60px_-30px_rgba(0,120,103,0.45)]'
@@ -120,7 +123,7 @@ export const Pricing = () => (
             >
               Entrar na lista de espera
             </a>
-          </article>
+          </Reveal>
         ))}
       </div>
       <p className="mt-6 text-sm text-ink-soft">

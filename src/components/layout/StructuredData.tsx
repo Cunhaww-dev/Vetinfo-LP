@@ -6,11 +6,25 @@ const data = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      // Nome do site no resultado do Google (no lugar de "vetinfo.com.br")
+      '@type': 'WebSite',
+      name: 'VetInfo',
+      alternateName: ['Vet Info', 'vetinfo.com.br'],
+      url: `${SITE_URL}/`,
+      inLanguage: 'pt-BR',
+    },
+    {
       '@type': 'Organization',
       name: 'VetInfo',
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       email: 'contato@vetinfo.com.br',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'contato@vetinfo.com.br',
+        availableLanguage: 'Portuguese',
+      },
     },
     {
       '@type': 'SoftwareApplication',

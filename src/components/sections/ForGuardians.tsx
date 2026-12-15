@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 
 interface Benefit {
@@ -44,7 +45,7 @@ export const ForGuardians = () => (
         />
       </div>
 
-      <div className="order-1 lg:order-2">
+      <Reveal className="order-1 lg:order-2">
         <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
           A saúde do pet não se perde entre uma clínica e outra
         </h2>
@@ -61,7 +62,7 @@ export const ForGuardians = () => (
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </div>
   </section>
 );

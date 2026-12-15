@@ -4,6 +4,10 @@ import { useActionState, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { submitLead } from '@/app/actions';
+import { PawPattern } from '@/components/ui/PawPattern';
+import { Pet } from '@/components/ui/Pet';
+import { Reveal } from '@/components/ui/Reveal';
+import { WaveDivider } from '@/components/ui/WaveDivider';
 import {
   LIMITS,
   formatCrmv,
@@ -120,9 +124,15 @@ export const LeadForm = () => {
         : undefined;
 
   return (
-    <section id="lead-form" className="bg-ink">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <div>
+    <section id="lead-form" className="relative overflow-hidden bg-ink">
+      {/* Onda na cor das Dúvidas (bg-mint), que vem logo antes */}
+      <WaveDivider flip className="relative text-mint" />
+      <PawPattern
+        id="lead-paws"
+        className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.04]"
+      />
+      <div className="relative mx-auto grid max-w-6xl gap-28 px-4 pb-20 pt-12 sm:px-6 sm:pb-28 sm:pt-16 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <Reveal>
           <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.1]">
             Entre na lista de espera
           </h2>
@@ -138,8 +148,15 @@ export const LeadForm = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
+        <div className="relative">
+        {/* O passarinho fica pousado em cima do formulário */}
+        <Pet
+          kind="passarinho"
+          delay={0.2}
+          className="absolute -top-[5.4rem] right-6 w-[5.5rem] sm:right-10"
+        />
         <div className="rounded-2xl bg-surface p-6 sm:p-8">
         {state.status === 'success' ? (
           <div className="flex flex-col items-center py-8 text-center">
@@ -310,6 +327,7 @@ export const LeadForm = () => {
             </div>
           </form>
         )}
+        </div>
         </div>
       </div>
     </section>

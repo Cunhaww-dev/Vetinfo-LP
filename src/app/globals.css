@@ -135,10 +135,12 @@ summary {
   outline-offset: 2px;
 }
 
-.bg-ink :focus-visible {
+.bg-ink :focus-visible,
+.on-dark :focus-visible {
   outline-color: #ffffff;
 }
 
-.bg-ink .bg-surface :focus-visible {
+.bg-ink .bg-surface :focus-visible,
+.on-dark .bg-surface :focus-visible {
   outline-color: var(--color-primary-600);
 }

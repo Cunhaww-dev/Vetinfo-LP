@@ -1,4 +1,7 @@
 import { FaqItem } from '@/components/sections/FaqItem';
+import { PawPattern } from '@/components/ui/PawPattern';
+import { Pet } from '@/components/ui/Pet';
+import { Reveal } from '@/components/ui/Reveal';
 
 interface QA {
   question: string;
@@ -43,13 +46,37 @@ const items: QA[] = [
   },
 ];
 
-// Título à esquerda, perguntas à direita, separadas por uma linha.
+// Título e o gato à esquerda, perguntas à direita. Patinhas bem claras no
+// fundo, a mesma textura do topo.
 export const Faq = () => (
-  <section id="faq" className="bg-mint">
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-      <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
-        Dúvidas comuns
-      </h2>
+  <section id="faq" className="relative overflow-hidden bg-mint">
+    <PawPattern
+      id="faq-paws"
+      className="pointer-events-none absolute inset-0 h-full w-full text-primary-600/[0.06]"
+    />
+    <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <div className="flex items-end justify-between gap-6 lg:flex-col lg:items-start lg:justify-start">
+        <Reveal>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
+            Dúvidas comuns
+          </h2>
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-ink-soft">
+            Não achou a sua? Escreva para{' '}
+            <a
+              href="mailto:contato@vetinfo.com.br"
+              className="font-semibold text-primary-700 underline decoration-primary-500/40 underline-offset-4 hover:decoration-primary-600"
+            >
+              contato@vetinfo.com.br
+            </a>
+            .
+          </p>
+        </Reveal>
+        <Pet
+          kind="gato"
+          tilt="left"
+          className="w-24 shrink-0 sm:w-28 lg:mt-12 lg:w-40"
+        />
+      </div>
 
       <div className="border-t border-ink/15">
         {items.map(({ question, answer }) => (

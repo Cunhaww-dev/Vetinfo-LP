@@ -1,5 +1,6 @@
 'use client';
 
+import { Reveal } from '@/components/ui/Reveal';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { BrowserFrame } from '@/components/ui/BrowserFrame';
@@ -83,10 +84,12 @@ export const Tour = () => {
 
   return (
     <section id="tour" className="bg-mint">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-28 sm:pt-14">
+        <Reveal>
         <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
           As telas de verdade, com pacientes de exemplo
         </h2>
+        </Reveal>
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
           <div

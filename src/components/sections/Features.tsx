@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal';
 import {
   FileText,
   NotebookPen,
@@ -58,7 +59,7 @@ const features: Feature[] = [
 export const Features = () => (
   <section id="recursos" className="bg-surface">
     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-16">
+      <Reveal className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-16">
         <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
           Tudo nasce de um atendimento
         </h2>
@@ -67,11 +68,16 @@ export const Features = () => (
           é a soma desses atendimentos: nada de anotação solta em caderno ou
           no WhatsApp.
         </p>
-      </div>
+      </Reveal>
 
       <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map(({ icon: Icon, title, description }) => (
-          <li key={title} className="border-t-2 border-ink pt-5">
+        {features.map(({ icon: Icon, title, description }, i) => (
+          <Reveal
+            as="li"
+            key={title}
+            delay={(i % 3) * 0.08}
+            className="border-t-2 border-ink pt-5"
+          >
             <h3 className="flex items-center gap-2.5 text-base font-bold text-ink">
               <Icon
                 className="h-5 w-5 shrink-0 text-primary-600"
@@ -83,7 +89,7 @@ export const Features = () => (
             <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
               {description}
             </p>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </div>
