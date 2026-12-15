@@ -17,7 +17,7 @@ export const Hero = () => (
       className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.07]"
     />
 
-    <div className="relative mx-auto grid max-w-6xl items-center gap-24 px-4 pb-14 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-16">
+    <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-16">
       <div>
         <Reveal as="p" className="text-sm font-semibold text-accent-300">
           Em testes finais. Entre na lista de espera
@@ -60,11 +60,13 @@ export const Hero = () => (
         </Reveal>
       </div>
 
-      <div className="relative">
+      {/* O espaço do cachorro fica dentro da coluna (pt), para ele nunca
+          passar para trás do header fixo quando a ficha sobe. */}
+      <div className="relative pt-[5.7rem] sm:pt-[7.1rem]">
         <Pet
           kind="cachorro"
           delay={0.9}
-          className="absolute -top-[5.7rem] right-5 z-10 w-24 sm:-top-[7.1rem] sm:right-10 sm:w-[7.5rem]"
+          className="absolute right-5 top-0 z-10 w-24 sm:right-10 sm:w-[7.5rem]"
         />
         <PatientRecord />
       </div>
