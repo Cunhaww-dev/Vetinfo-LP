@@ -20,7 +20,7 @@ export const PatientRecord = () => (
       <div className="flex items-center gap-3 border-b border-line bg-mint px-5 py-4">
         <Image
           src="/pets/thor.webp"
-          alt="Foto do Thor, um Labrador chocolate"
+          alt="Foto do Thor, um Labrador caramelo"
           width={176}
           height={176}
           className="h-14 w-14 rounded-xl object-cover"
