@@ -1,3 +1,5 @@
+import { Reveal } from '@/components/ui/Reveal';
+
 interface Profile {
   title: string;
   description: string;
@@ -26,18 +28,20 @@ const profiles: Profile[] = [
 export const Audience = () => (
   <section id="para-quem-e" className="bg-mint">
     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
-        Um histórico, três pessoas cuidando
-      </h2>
+      <Reveal>
+        <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">
+          Um histórico, três pessoas cuidando
+        </h2>
+      </Reveal>
 
       <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-        {profiles.map((p) => (
-          <article key={p.title}>
+        {profiles.map((p, i) => (
+          <Reveal as="article" key={p.title} delay={i * 0.1}>
             <h3 className="text-xl font-extrabold text-ink">{p.title}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
               {p.description}
             </p>
-          </article>
+          </Reveal>
         ))}
       </div>
     </div>
