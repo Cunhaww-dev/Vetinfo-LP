@@ -5,7 +5,7 @@ interface TextareaProps extends ComponentPropsWithoutRef<"textarea"> {
 }
 
 const base =
-  "min-h-24 w-full resize-y rounded-md border bg-surface px-3.5 py-3 text-sm text-text-primary placeholder:text-text-disabled transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/15";
+  "min-h-24 w-full resize-y rounded-md border bg-surface px-3.5 py-3 text-sm text-text-primary placeholder:text-text-disabled transition-colors  ";
 
 export const Textarea = ({
   invalid = false,

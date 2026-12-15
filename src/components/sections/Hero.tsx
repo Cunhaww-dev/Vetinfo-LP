@@ -1,117 +1,44 @@
-import Image from 'next/image';
-import { Button } from '@/components/ui/Button';
-import { PawPattern } from '@/components/ui/PawPattern';
-import { Reveal } from '@/components/ui/Reveal';
-import { WaveDivider } from '@/components/ui/WaveDivider';
+import { PatientRecord } from '@/components/sections/PatientRecord';
 
-const highlights: string[] = [
-  'Atendimentos com SOAP',
-  'Histórico por paciente',
-  'Grátis para o tutor',
-];
-
+// Topo da página: a frase do produto à esquerda e, à direita, a ficha de um
+// paciente montando linha por linha. É o único movimento automático da página.
 export const Hero = () => (
-  <section
-    id="topo"
-    className="relative flex min-h-dvh items-center overflow-hidden bg-gradient-to-br from-primary-600 to-primary-800"
-  >
-    <PawPattern
-      id="hero-paws"
-      className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.06]"
-    />
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.06]"
-    />
+  <section id="topo" className="bg-surface pt-16">
+    <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-28">
+      <div>
+        <p className="text-sm font-semibold text-primary-600">
+          Em testes finais. Entre na lista de espera
+        </p>
+        <h1 className="mt-5 text-[2.5rem] font-black leading-[1.03] tracking-[-0.035em] text-ink sm:text-[3.4rem] xl:text-[3.75rem]">
+          O prontuário feito para o veterinário, não para a clínica.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+          Registre o atendimento em SOAP, acompanhe as vacinas e os remédios de
+          cada paciente, e deixe o tutor mostrar o histórico do pet a outro
+          veterinário que use o VetInfo.
+        </p>
 
-    <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6 sm:py-32">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
-        <div className="max-w-2xl">
-          <Reveal>
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white ring-1 ring-white/20">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-accent-400"
-              />
-              Em breve, entre na lista de espera
-            </span>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
-              O prontuário digital{' '}
-              <span className="text-accent-400">feito para o veterinário</span>{' '}
-              <br />
-              não para a clínica.
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <p className="mt-6 text-lg leading-relaxed text-white/90">
-              Registre atendimentos com rapidez, acompanhe a vida clínica de
-              cada paciente e deixe o tutor levar o histórico do pet para onde
-              ele for. Simples, individual e organizado, sem o peso de um
-              sistema de gestão.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.24} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#lead-form">
-              <Button variant="accent" size="lg" className="w-full sm:w-auto">
-                Quero acesso antecipado
-              </Button>
-            </a>
-            <a href="#tour">
-              <Button
-                variant="ghost"
-                size="lg"
-                className="w-full border-2 border-white/70 text-white hover:bg-white/15 sm:w-auto"
-              >
-                Ver o sistema por dentro
-              </Button>
-            </a>
-          </Reveal>
-
-          <Reveal
-            as="ul"
-            delay={0.32}
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-2"
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href="#lead-form"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-primary-600 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-primary-700 "
           >
-            {highlights.map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-2 text-sm font-medium text-white/90"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-accent-400"
-                />
-                {item}
-              </li>
-            ))}
-          </Reveal>
+            Entrar na lista de espera
+          </a>
+          <a
+            href="#tour"
+            className="inline-flex h-12 items-center justify-center rounded-lg px-2 text-[15px] font-semibold text-ink underline decoration-primary-500 decoration-2 underline-offset-[6px] transition-colors hover:text-primary-700"
+          >
+            Ver as telas do sistema
+          </a>
         </div>
 
-        <Reveal
-          delay={0.2}
-          className="relative mt-4 flex justify-center sm:mt-6 lg:mt-0 lg:w-full lg:max-w-none"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute h-64 w-64 rounded-full bg-accent-500/25 blur-3xl lg:h-128 lg:w-lg"
-          />
-          <Image
-            src="/heroimage.png"
-            alt="Mascote do Vetinfo"
-            width={1024}
-            height={1024}
-            priority
-            className="relative w-full max-w-[230px] sm:max-w-xs lg:max-w-lg xl:max-w-xl drop-shadow-2xl object-contain"
-          />
-        </Reveal>
+        <p className="mt-8 text-sm text-ink-soft">
+          Grátis para o tutor. O veterinário começa sem pagar.
+        </p>
       </div>
-    </div>
 
-    <WaveDivider className="absolute inset-x-0 bottom-0 text-background" />
+      <PatientRecord />
+    </div>
   </section>
 );

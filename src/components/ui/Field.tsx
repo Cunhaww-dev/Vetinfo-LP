@@ -21,19 +21,24 @@ export const Field = ({
     <label htmlFor={htmlFor} className="text-sm font-semibold text-text-primary">
       {label}
       {required && (
-        <span className="text-error" aria-hidden="true">
+        <span className="text-error-text" aria-hidden="true">
           {" "}
           *
         </span>
       )}
     </label>
     {children}
-    {error ? (
-      <span id={`${htmlFor}-error`} role="alert" className="text-xs text-error">
+    {/* A dica fica sempre visível; o erro aparece embaixo dela. Sem
+        role="alert" aqui: o resumo do formulário avisa o leitor de tela. */}
+    {hint && (
+      <span id={`${htmlFor}-hint`} className="text-xs text-ink-soft">
+        {hint}
+      </span>
+    )}
+    {error && (
+      <span id={`${htmlFor}-error`} className="text-xs font-medium text-error-text">
         {error}
       </span>
-    ) : (
-      hint && <span className="text-xs text-text-secondary">{hint}</span>
     )}
   </div>
 );

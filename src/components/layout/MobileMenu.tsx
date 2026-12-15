@@ -15,8 +15,7 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-// Submenu exclusivo de mobile: abre como uma extensão do header (um cartão da
-// mesma "matéria" que desce abaixo da barra) e some ao fechar, deixando só a pill.
+// Submenu exclusivo de mobile: desce logo abaixo da barra do header.
 export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) => {
   const reduce = useReducedMotion();
 
@@ -35,7 +34,7 @@ export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) 
       // cancela qualquer scroll suave concorrente (confirmado no Chromium e no
       // iOS Safari). Por isso esperamos a animação terminar antes de rolar.
       // A duração casa com a do MobileMenu (0.26s) + folga. Usa o offset da
-      // altura real do header fixo para não esconder a seção atrás da pill.
+      // altura real do header fixo para não esconder a seção atrás da barra.
       const scrollToTarget = () => {
         const header = document.querySelector('header');
         const offset = header ? header.getBoundingClientRect().height : 0;
@@ -61,14 +60,14 @@ export const MobileMenu = ({ open, links, ctaClass, onClose }: MobileMenuProps) 
         >
           <nav
             aria-label="Menu"
-            className="mt-2 flex flex-col gap-1 rounded-3xl border border-border bg-surface/95 p-2 shadow-[0_8px_24px_rgba(145,158,171,0.18)] backdrop-blur"
+            className="flex flex-col gap-1 border-t border-line px-1 pb-4 pt-2"
           >
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={handleNavigate(link.href)}
-                className="rounded-2xl px-4 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-grey-200 hover:text-text-primary"
+                className="rounded-lg px-3 py-3 text-base font-medium text-ink transition-colors hover:bg-mint"
               >
                 {link.label}
               </a>

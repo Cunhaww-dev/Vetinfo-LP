@@ -1,33 +1,31 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Features } from "@/components/sections/Features";
-import { Audience } from "@/components/sections/Audience";
-import { Faq } from "@/components/sections/Faq";
-import { LeadForm } from "@/components/sections/LeadForm";
-import { Vision } from "@/components/sections/Vision";
-import { Tour } from "@/components/sections/Tour";
-import { ForGuardians } from "@/components/sections/ForGuardians";
-import { Pricing } from "@/components/sections/Pricing";
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+import { Hero } from '@/components/sections/Hero'
+import { Tour } from '@/components/sections/Tour'
+import { Features } from '@/components/sections/Features'
+import { ForGuardians } from '@/components/sections/ForGuardians'
+import { Audience } from '@/components/sections/Audience'
+import { Pricing } from '@/components/sections/Pricing'
+import { Faq } from '@/components/sections/Faq'
+import { LeadForm } from '@/components/sections/LeadForm'
 
+// Ordem: o produto (topo e telas), o que guarda, o tutor, para quem é,
+// quanto custa, dúvidas e a lista de espera.
 export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="conteudo">
         <Hero />
         <Tour />
-        <HowItWorks />
         <Features />
         <ForGuardians />
         <Audience />
         <Pricing />
         <Faq />
         <LeadForm />
-        <Vision />
       </main>
       <Footer />
     </>
-  );
+  )
 }

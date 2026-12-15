@@ -9,7 +9,7 @@ interface PhoneFrameProps {
 // Moldura de celular para as capturas da área do tutor (780x1688).
 export const PhoneFrame = ({ src, alt, className = '' }: PhoneFrameProps) => (
   <figure
-    className={`overflow-hidden rounded-[2.25rem] border-[7px] border-grey-800 bg-grey-800 shadow-[0_24px_48px_-12px_rgba(0,53,51,0.4)] ${className}`}
+    className={`overflow-hidden rounded-[2.25rem] border-[7px] border-ink bg-ink shadow-[0_30px_60px_-30px_rgba(15,46,43,0.5)] ${className}`}
   >
     <Image
       src={src}
