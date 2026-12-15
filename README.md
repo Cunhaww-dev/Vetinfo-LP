@@ -9,7 +9,7 @@ Domínio: `www.vetinfo.com.br` (Cloudflare Workers, com OpenNext).
 - **Next.js 16** (App Router) + **React 19**
 - **TypeScript** strict
 - **Tailwind CSS v4** — tokens de design em `src/app/globals.css` (`@theme`), sem `tailwind.config.js`
-- **framer-motion** para abrir e fechar o menu e as dúvidas
+- **framer-motion** para as entradas das seções, os mascotes, o menu e as dúvidas
 - **lucide-react** para ícones
 
 ## Estrutura
@@ -26,7 +26,8 @@ src/
     opengraph-image.png  imagem de compartilhamento
     favicon.ico, icon.png, apple-icon.png  ícones, feitos com a marca oficial
   components/
-    ui/           Button, Input, Field, BrowserFrame, PhoneFrame...
+    ui/           Button, Input, Field, BrowserFrame, PhoneFrame, Pet,
+                  PawPattern, WaveDivider, Reveal...
     layout/       Header, Footer, MobileMenu
     sections/     Hero, PatientRecord, Tour, Features, ForGuardians,
                   Audience, Pricing, Faq, LeadForm
@@ -37,17 +38,19 @@ src/
     site.ts       URL do site
 public/
   brand/          marca (pata e coração) e nome oficiais, os mesmos do sistema
+  pets/           mascotes 3D e a foto do Thor
   screens/        capturas do sistema
 ```
 
 ## Visual
 
-Redesenhado em 15/12/2026 para sair da cara de modelo pronto:
+Redesenhado em 15/12/2026, mantendo a identidade do VetInfo:
 
-- Fundo branco e faixas em verde-menta, título e texto em verde-tinta (`ink`, `mint` e `line` em `globals.css`). Uma fonte só, a Public Sans, a mesma do sistema
-- O destaque é a ficha do Thor no topo (`PatientRecord`), feita em HTML e montada linha por linha ao abrir a página. É o único movimento automático
-- Sem ondas, fundo de patinhas, mascotes 3D, rótulos em maiúsculas e animação ao rolar
-- Foco do teclado com contorno verde sólido (branco na faixa escura) e link "Pular para o conteúdo"
+- Topo verde (`primary-600` a `primary-800`) com a textura de patinhas (`PawPattern`) e uma onda (`WaveDivider`) na cor da seção seguinte. A mesma textura aparece, mais clara, nas Dúvidas e no formulário
+- Os mascotes 3D (`Pet`, imagens em `public/pets/`): o cachorro sentado na ficha do topo, o gato nas Dúvidas e o passarinho em cima do formulário. Eles pulam para dentro da tela e balançam quando o mouse passa
+- A ficha do Thor no topo (`PatientRecord`), em HTML, montada linha por linha. A foto do Thor e as das capturas vêm do Pexels (foto 15147700, licença livre)
+- Seções e listas aparecem ao rolar (`Reveal`, com framer-motion). Tudo respeita quem pediu menos movimento no sistema
+- Uma fonte só, a Public Sans, a mesma do sistema. Foco do teclado com contorno verde sólido (branco nas faixas escuras, classe `on-dark`) e link "Pular para o conteúdo"
 
 ## Capturas do sistema
 
