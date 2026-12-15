@@ -99,4 +99,6 @@ O site roda como um Worker no plano grátis do Cloudflare, com o adaptador [Open
 - Build e deploy: `npm run deploy` (pede login no Cloudflare com `npx wrangler login`)
 - Ou pelo painel: Workers e Pages, conectar o repositório, com o comando de build `npx opennextjs-cloudflare build` e o de deploy `npx opennextjs-cloudflare deploy`
 - O segredo: `npx wrangler secret put RESEND_API_KEY`
+- Prévias de branch e PR: o Cloudflare roda `npx wrangler preview`, que lê o bloco `previews` do `wrangler.jsonc`. Esse bloco não herda nada do topo, então as variáveis se repetem lá. A `RESEND_API_KEY` existe só em produção: na prévia, o formulário abre mas não envia e-mail
+- Rate limit: uma regra no painel do Cloudflare bloqueia o IP que mandar mais de 3 POST para `/` em 10 segundos (o formulário envia por POST para a própria página)
 - Analytics: Cloudflare Web Analytics, ligado pelo painel (sem cookies)
