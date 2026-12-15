@@ -3,15 +3,12 @@
 import { escapeHtml, sendEmail } from "@/lib/email";
 import {
   KIND_LABEL,
-  type LeadFieldName,
+  formatCrmv,
+  formatPhone,
+  validateLead,
   type LeadState,
   type UserKind,
 } from "@/lib/lead";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// CRMV: 2 letras de UF + número (ex.: SP 45231). Só validação de formato,
-// o DER registra que não há API pública do CFMV para verificar de fato.
-const CRMV_RE = /^[A-Za-z]{2}[\s-]?\d{3,7}$/;
 
 const str = (value: FormDataEntryValue | null): string =>
   typeof value === "string" ? value.trim() : "";
@@ -20,37 +17,34 @@ export async function submitLead(
   _prevState: LeadState,
   formData: FormData,
 ): Promise<LeadState> {
-  const nome = str(formData.get("nome"));
-  const email = str(formData.get("email"));
-  const tipoRaw = str(formData.get("tipo"));
-  const crmv = str(formData.get("crmv"));
-  const whatsapp = str(formData.get("whatsapp"));
-  const mensagem = str(formData.get("mensagem")).slice(0, 2000);
+  const values = {
+    nome: str(formData.get("nome")).replace(/\s+/g, " "),
+    email: str(formData.get("email")).toLowerCase(),
+    tipo: str(formData.get("tipo")),
+    crmv: str(formData.get("crmv")),
+    whatsapp: str(formData.get("whatsapp")),
+    mensagem: str(formData.get("mensagem")),
+  };
 
   // Campo escondido (honeypot): gente não vê, robô preenche.
   if (str(formData.get("empresa"))) {
     return { status: "success", message: SUCCESS_MESSAGE };
   }
 
-  const errors: Partial<Record<LeadFieldName, string>> = {};
-  const tipo: UserKind | "" =
-    tipoRaw in KIND_LABEL ? (tipoRaw as UserKind) : "";
-
-  if (nome.length < 2 || nome.length > 120) errors.nome = "Informe seu nome completo.";
-  if (!EMAIL_RE.test(email) || email.length > 200) errors.email = "Informe um e-mail válido.";
-  if (!tipo) errors.tipo = "Selecione o tipo de usuário.";
-  if (whatsapp.replace(/\D/g, "").length < 10)
-    errors.whatsapp = "Informe um WhatsApp com DDD.";
-  if (tipo === "profissional" && !CRMV_RE.test(crmv))
-    errors.crmv = "Informe o CRMV (ex.: SP 45231).";
-
+  const errors = validateLead(values);
   if (Object.keys(errors).length > 0) {
     return {
       status: "error",
-      message: "Revise os campos destacados.",
+      message: "Confira os campos marcados.",
       errors,
     };
   }
+
+  const tipo = values.tipo as UserKind;
+  const { nome, email, mensagem } = values;
+  const whatsapp = formatPhone(values.whatsapp);
+  // O tutor não tem CRMV: ignora o que vier no campo
+  const crmv = tipo === "tutor" ? "" : formatCrmv(values.crmv);
 
   const lead: Lead = { nome, email, tipo: tipo as UserKind, crmv, whatsapp, mensagem };
 
