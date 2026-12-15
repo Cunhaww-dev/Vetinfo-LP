@@ -15,16 +15,16 @@ export const BrowserFrame = ({
   className = '',
 }: BrowserFrameProps) => (
   <figure
-    className={`overflow-hidden rounded-2xl bg-surface shadow-[0_0_2px_rgba(145,158,171,0.2),0_24px_48px_-12px_rgba(0,53,51,0.28)] ring-1 ring-border-medium ${className}`}
+    className={`overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_60px_-30px_rgba(15,46,43,0.35)] ${className}`}
   >
     <div
       aria-hidden="true"
-      className="flex h-8 items-center gap-1.5 border-b border-border bg-grey-100 px-3.5"
+      className="flex h-8 items-center gap-1.5 border-b border-line bg-surface px-3.5"
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-grey-400" />
-      <span className="h-2.5 w-2.5 rounded-full bg-grey-400" />
-      <span className="h-2.5 w-2.5 rounded-full bg-grey-400" />
-      <span className="ml-3 h-4 flex-1 max-w-56 rounded-full bg-grey-200" />
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+      <span className="ml-3 h-4 max-w-56 flex-1 rounded-full bg-mint" />
     </div>
     <Image
       src={src}

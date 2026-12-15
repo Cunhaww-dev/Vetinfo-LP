@@ -5,7 +5,7 @@ interface InputProps extends ComponentPropsWithoutRef<"input"> {
 }
 
 const base =
-  "h-11 w-full rounded-md border bg-surface px-3.5 text-sm text-text-primary placeholder:text-text-disabled transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/15";
+  "h-11 w-full rounded-md border bg-surface px-3.5 text-sm text-text-primary placeholder:text-text-disabled transition-colors  ";
 
 export const Input = ({ invalid = false, className = "", ...props }: InputProps) => (
   <input

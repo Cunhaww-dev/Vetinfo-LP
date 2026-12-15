@@ -5,7 +5,7 @@ interface SelectProps extends ComponentPropsWithoutRef<"select"> {
 }
 
 const base =
-  "h-11 w-full cursor-pointer appearance-none rounded-md border bg-surface bg-[length:12px] bg-[right_0.875rem_center] bg-no-repeat px-3.5 pr-9 text-sm text-text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/15";
+  "h-11 w-full cursor-pointer appearance-none rounded-md border bg-surface bg-[length:12px] bg-[right_0.875rem_center] bg-no-repeat px-3.5 pr-9 text-sm text-text-primary transition-colors  ";
 
 // Chevron embutido (token grey-500), evita ícone extra e CSS custom.
 const chevron =

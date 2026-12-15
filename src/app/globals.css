@@ -2,7 +2,7 @@
 
 /* ============================================================
    VETINFO DESIGN SYSTEM, Tokens (Tailwind v4 @theme)
-   Fonte da verdade: design system Vetinfo (claude_design).
+   Fonte da verdade: design system VetInfo (claude_design).
    ============================================================ */
 @theme {
   /* ── Verde veterinário (primária) ── */
@@ -40,13 +40,23 @@
   --color-purple: #7635dc;
   --color-purple-light: #efd6ff;
 
-  /* ── Destaque (laranja da logo Vetinfo) ── */
+  /* ── Destaque (laranja da logo VetInfo) ── */
   --color-accent-100: #fcebd8;
   --color-accent-300: #f6c089;
   --color-accent-400: #f2a65a;
   --color-accent-500: #e98a34;
   --color-accent-600: #cf741f;
   --color-accent-700: #a85a12;
+
+  /* ── LP: verde-tinta, menta e linha (redesign de 15/12/2026) ──
+     Tinta: o verde mais escuro da marca, para títulos e a faixa final.
+     Menta: o fundo das faixas claras. Linha: divisórias e bordas. */
+  --color-ink: #0f2e2b;
+  --color-ink-soft: #3d5652;
+  --color-mint: #eef6f2;
+  --color-line: #d6e3dd;
+  /* Vermelho para o texto de erro: o --color-error passa só em ícone */
+  --color-error-text: #b71d18;
 
   /* ── Superfícies / texto ── */
   --color-background: #f4f6f8;
@@ -77,7 +87,7 @@
 }
 
 body {
-  background: var(--color-background);
+  background: var(--color-surface);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
 }
@@ -90,4 +100,45 @@ button:not(:disabled),
 label[for],
 summary {
   cursor: pointer;
+}
+
+/* Números de prontuário (datas, peso, dose) com largura fixa, para alinhar */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A ficha do hero monta linha por linha, uma vez, ao abrir a página */
+@keyframes record-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.record-line {
+  animation: record-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-line {
+    animation: none;
+  }
+}
+
+/* Foco do teclado: contorno verde sólido em tudo. Na faixa escura, branco. */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.bg-ink :focus-visible {
+  outline-color: #ffffff;
+}
+
+.bg-ink .bg-surface :focus-visible {
+  outline-color: var(--color-primary-600);
 }

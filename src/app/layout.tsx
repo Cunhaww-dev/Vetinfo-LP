@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -51,7 +51,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${publicSans.variable} h-full scroll-smooth scroll-pt-24`}
     >
-      <body className="min-h-full bg-background font-sans text-text-primary antialiased">
+      <body className="min-h-full bg-surface font-sans text-text-primary antialiased">
         <StructuredData />
         {children}
       </body>

@@ -9,7 +9,7 @@ Domínio: `www.vetinfo.com.br` (Cloudflare Workers, com OpenNext).
 - **Next.js 16** (App Router) + **React 19**
 - **TypeScript** strict
 - **Tailwind CSS v4** — tokens de design em `src/app/globals.css` (`@theme`), sem `tailwind.config.js`
-- **framer-motion** para animações
+- **framer-motion** para abrir e fechar o menu e as dúvidas
 - **lucide-react** para ícones
 
 ## Estrutura
@@ -24,19 +24,46 @@ src/
     robots.ts     robots.txt
     sitemap.ts    sitemap.xml
     opengraph-image.png  imagem de compartilhamento
+    favicon.ico, icon.png, apple-icon.png  ícones, feitos com a marca oficial
   components/
-    ui/           Button, Input, Field, Reveal, WaveDivider...
+    ui/           Button, Input, Field, BrowserFrame, PhoneFrame...
     layout/       Header, Footer, MobileMenu
-    sections/     Hero, Tour, HowItWorks, Features, ForGuardians, Audience,
-                  Pricing, Faq, LeadForm, Vision
+    sections/     Hero, PatientRecord, Tour, Features, ForGuardians,
+                  Audience, Pricing, Faq, LeadForm
   lib/
-    emai## Capturas do sistema
+    email.ts      envio pelo Resend
+    lead.ts       tipos e regras de validação do formulário
+    pricing.ts    preços e limites dos planos
+    site.ts       URL do site
+public/
+  brand/          marca (pata e coração) e nome oficiais, os mesmos do sistema
+  screens/        capturas do sistema
+```
+
+## Visual
+
+Redesenhado em 15/12/2026 para sair da cara de modelo pronto:
+
+- Fundo branco e faixas em verde-menta, título e texto em verde-tinta (`ink`, `mint` e `line` em `globals.css`). Uma fonte só, a Public Sans, a mesma do sistema
+- O destaque é a ficha do Thor no topo (`PatientRecord`), feita em HTML e montada linha por linha ao abrir a página. É o único movimento automático
+- Sem ondas, fundo de patinhas, mascotes 3D, rótulos em maiúsculas e animação ao rolar
+- Foco do teclado com contorno verde sólido (branco na faixa escura) e link "Pular para o conteúdo"
+
+## Capturas do sistema
 
 As imagens em `public/screens/` são telas reais do sistema, com a conta de demonstração (dados fictícios). Para trocar, tire novas capturas em 1600x1000 (computador) ou 780x1688 (celular) e salve em WebP.
 
 ## Captura de lead
 
-O formulário (`LeadForm` + `src/app/actions.ts`) valida os campos no servidor e:
+O formulário (`LeadForm` + `src/app/actions.ts`) valida os campos com as mesmas regras (`validateLead` em `src/lib/lead.ts`) no navegador e no servidor:
+
+- Nome e sobrenome, só com letras
+- E-mail com formato válido
+- WhatsApp com DDD que existe; celular com 11 números começa com 9. A máscara monta `(11) 98765-4321`
+- CRMV com UF de verdade e número (`SP 45231`): obrigatório para o veterinário, opcional para o estudante, escondido para o tutor
+- Mensagem com até 1000 caracteres
+
+O campo mostra o erro quando a pessoa sai dele. No envio com erro, o foco vai para o primeiro campo errado. Sem JavaScript, o servidor valida e devolve os mesmos erros. Com tudo certo, o servidor:
 
 1. Manda o lead por e-mail para `LEAD_TO_EMAIL` (padrão `contato@vetinfo.com.br`), com "responder para" no e-mail da pessoa
 2. Manda um e-mail de confirmação para a pessoa
@@ -72,4 +99,6 @@ O site roda como um Worker no plano grátis do Cloudflare, com o adaptador [Open
 - Build e deploy: `npm run deploy` (pede login no Cloudflare com `npx wrangler login`)
 - Ou pelo painel: Workers e Pages, conectar o repositório, com o comando de build `npx opennextjs-cloudflare build` e o de deploy `npx opennextjs-cloudflare deploy`
 - O segredo: `npx wrangler secret put RESEND_API_KEY`
+- Prévias de branch e PR: o Cloudflare roda `npx wrangler preview`, que lê o bloco `previews` do `wrangler.jsonc`. Esse bloco não herda nada do topo, então as variáveis se repetem lá. A `RESEND_API_KEY` existe só em produção: na prévia, o formulário abre mas não envia e-mail
+- Rate limit: uma regra no painel do Cloudflare bloqueia o IP que mandar mais de 3 POST para `/` em 10 segundos (o formulário envia por POST para a própria página)
 - Analytics: Cloudflare Web Analytics, ligado pelo painel (sem cookies)
