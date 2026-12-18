@@ -1,6 +1,7 @@
 "use server";
 
 import { escapeHtml, sendEmail } from "@/lib/email";
+import { SITE_URL } from "@/lib/site";
 import {
   KIND_LABEL,
   formatCrmv,
@@ -99,27 +100,47 @@ function leadEmail(lead: Lead) {
   };
 }
 
+// "LUCAS" ou "lucas" vira "Lucas" na saudação
+const capitalize = (word: string) =>
+  word.charAt(0).toLocaleUpperCase("pt-BR") +
+  word.slice(1).toLocaleLowerCase("pt-BR");
+
 function confirmationEmail(lead: Lead) {
-  const firstName = lead.nome.split(/\s+/)[0];
+  const firstName = capitalize(lead.nome.split(/\s+/)[0]);
+  const contact = "contato@vetinfo.com.br";
   const text = [
     `Oi, ${firstName}!`,
     "",
     "Você entrou na lista de espera do VetInfo. Quando o sistema abrir, você recebe o convite neste e-mail, antes de todo mundo.",
     "",
-    "Se tiver alguma dúvida, é só responder este e-mail.",
+    `Tem alguma dúvida? Escreva para ${contact}.`,
     "",
     "Equipe VetInfo",
+    SITE_URL,
   ].join("\n");
   return {
     to: lead.email,
-    replyTo: process.env.LEAD_TO_EMAIL ?? "contato@vetinfo.com.br",
+    replyTo: contact,
     subject: "Você está na lista de espera do VetInfo",
     text,
-    html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1c252e">
-<p>Oi, ${escapeHtml(firstName)}!</p>
-<p>Você entrou na lista de espera do <strong style="color:#00a76f">VetInfo</strong>. Quando o sistema abrir, você recebe o convite neste e-mail, antes de todo mundo.</p>
-<p>Se tiver alguma dúvida, é só responder este e-mail.</p>
-<p>Equipe VetInfo</p>
+    html: `<div style="margin:0;padding:24px 12px;background:#f4f6f8">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#1c252e">
+<tr><td style="padding:28px 32px 8px">
+<a href="${SITE_URL}"><img src="${SITE_URL}/email/logo.png" width="223" height="44" alt="VetInfo" style="display:block;border:0"></a>
+</td></tr>
+<tr><td style="padding:16px 32px 0;font-size:16px;line-height:1.6">
+<p style="margin:0 0 12px;font-size:20px;font-weight:bold">Oi, ${escapeHtml(firstName)}!</p>
+<p style="margin:0 0 20px">Você entrou na lista de espera do <strong style="color:#00a76f">VetInfo</strong>. Quando o sistema abrir, você recebe o convite neste e-mail, antes de todo mundo.</p>
+</td></tr>
+<tr><td style="padding:0 32px">
+<img src="${SITE_URL}/email/sistema.jpg" width="496" alt="Tela inicial do VetInfo, com as vacinas para avisar e os pacientes do veterinário" style="display:block;width:100%;max-width:496px;height:auto;border:1px solid #e5e8eb;border-radius:12px">
+</td></tr>
+<tr><td style="padding:24px 32px 28px;font-size:14px;line-height:1.6;color:#637381">
+<p style="margin:0 0 8px">Tem alguma dúvida? Escreva para <a href="mailto:${contact}" style="color:#00a76f;font-weight:bold">${contact}</a>.</p>
+<p style="margin:0">Equipe VetInfo</p>
+</td></tr>
+</table>
+<p style="max-width:560px;margin:16px auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#919eab">Você recebeu este e-mail porque entrou na lista de espera em vetinfo.com.br.</p>
 </div>`,
   };
 }
