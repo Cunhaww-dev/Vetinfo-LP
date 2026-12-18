@@ -69,7 +69,7 @@ O formulário (`LeadForm` + `src/app/actions.ts`) valida os campos com as mesmas
 O campo mostra o erro quando a pessoa sai dele. No envio com erro, o foco vai para o primeiro campo errado. Sem JavaScript, o servidor valida e devolve os mesmos erros. Com tudo certo, o servidor:
 
 1. Manda o lead por e-mail para `LEAD_TO_EMAIL` (padrão `contato@vetinfo.com.br`), com "responder para" no e-mail da pessoa
-2. Manda um e-mail de confirmação para a pessoa
+2. Manda um e-mail de confirmação para a pessoa, com a logo e uma tela do sistema (`public/email/`). As dúvidas vão para o `contato@`, porque o remetente é `nao-responda@`
 
 Se o primeiro envio falhar, a pessoa vê um erro e tenta de novo. Um campo escondido (honeypot) barra robôs simples.
 
